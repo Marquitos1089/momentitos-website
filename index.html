@@ -139,11 +139,11 @@ p{margin:0;text-wrap:pretty}
 .grow-grid figcaption{font:700 .9rem var(--fd);color:var(--mint-text);margin-top:5px}
 .motion .grow-grid{display:none}
 .grow-stage{display:none}
-.motion .grow{height:380svh}
+.motion .grow{height:calc(100svh + 1000px)}
 .motion .grow-stage{display:flex;flex-direction:column;justify-content:center;position:sticky;top:0;height:100svh;padding:72px 0 14px}
 .motion .frame{width:min(84vw,calc((100svh - 260px) * .8),440px)}
-.motion .frame img{opacity:0}
-.motion .frame img:first-child{opacity:1}
+.motion .frame img{opacity:0;transition:opacity .45s var(--ease)}
+.motion .frame img.on{opacity:1}
 .grow-after{padding-top:8px;padding-bottom:8px;text-align:center}
 
 /* Funktionen */
@@ -194,7 +194,7 @@ p{margin:0;text-wrap:pretty}
 /* Kontakt */
 .contact{padding:40px 0 24px}
 .contact .wrap{display:grid;gap:14px}
-.reach{display:grid;gap:12px;grid-template-columns:1fr}
+.reach{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));min-width:0}
 .reach a{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:14px;background:var(--surface);border-radius:20px;padding:14px 18px 14px 14px;box-shadow:var(--sh-card);text-decoration:none;color:var(--ink);transition:transform .25s var(--ease)}
 .reach a:hover{transform:translateY(-2px);color:var(--ink)}
 .reach .ic{width:48px;height:48px;border-radius:14px;background:var(--mint-soft);color:var(--accent);display:grid;place-items:center}
@@ -237,7 +237,6 @@ footer a:hover{color:var(--accent)}
 @media (min-width:600px){
   :root{--pad:32px}
   .paper{padding:48px 52px 50px}
-  .reach{grid-template-columns:1fr 1fr 1fr}
   .grow-grid{grid-template-columns:repeat(4,1fr)}
 }
 @media (min-width:860px){
@@ -371,7 +370,7 @@ footer a:hover{color:var(--accent)}
       <figure><div><img src="assets/img/monatsfoto-3-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Monatsfoto: Baby mit Stoffhase auf einer mintgrünen Decke"></div><figcaption data-m="3">3 Monate</figcaption></figure>
       <figure><div><img src="assets/img/monatsfoto-6-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Monatsfoto: Baby hält den Stoffhasen im Arm, gleiche Decke"></div><figcaption data-m="6">6 Monate</figcaption></figure>
       <figure><div><img src="assets/img/erster-brei-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Baby im Hochstuhl mit Brei im Gesicht, lachend"></div><figcaption data-m="7">7 Monate</figcaption></figure>
-      <figure><div><img src="assets/img/krabbeln-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Baby krabbelt auf einem Holzboden auf die Kamera zu"></div><figcaption data-m="9">9 Monate</figcaption></figure>
+      <figure><div><img src="assets/img/krabbeln-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Lachendes Baby krabbelt auf einem Holzboden auf die Kamera zu"></div><figcaption data-m="9">9 Monate</figcaption></figure>
       <figure><div><img src="assets/img/erste-schritte-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Kleinkind macht im Garten die ersten Schritte"></div><figcaption data-m="11">11 Monate</figcaption></figure>
       <figure><div><img src="assets/img/erster-geburtstag-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Kind vor einem Geburtstagskuchen mit einer Kerze in Form einer Eins"></div><figcaption data-m="12">12 Monate</figcaption></figure>
       <figure><div><img src="assets/img/monatsfoto-16-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Monatsfoto: Kleinkind sitzt mit dem Stoffhasen auf der mintgrünen Decke"></div><figcaption data-m="16">16 Monate</figcaption></figure>
@@ -379,7 +378,7 @@ footer a:hover{color:var(--accent)}
       <figure><div><img src="assets/img/erster-kita-tag-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Kind mit Rucksack vor der bunten Tür der Kita"></div><figcaption data-m="22">22 Monate</figcaption></figure>
     </div>
   </div>
-  <div class="wrap grow-after"><a class="btn btn-ghost" href="#download">Download Momentitos</a></div>
+  <div class="wrap grow-after"><a class="btn btn-main" href="#download">Download Momentitos</a></div>
 </section>
 
 <section class="features" id="funktionen" aria-labelledby="funk">
@@ -398,6 +397,8 @@ footer a:hover{color:var(--accent)}
       <figcaption><h3>350 Ideen und Meilensteine</h3><p>Von der Schwangerschaft bis zum 18. Geburtstag. Vorschläge statt Prüfliste, denn für nichts ist es zu spät.</p></figcaption></figure>
     <figure class="feat"><div class="phone"><img src="assets/img/app-film-300.webp" srcset="assets/img/app-film-300.webp 300w, assets/img/app-film-540.webp 540w" sizes="300px" width="300" height="600" loading="lazy" decoding="async" alt="App-Ansicht Momentitos Film mit Lebensfilm, Jahresfilm und Zeitraffer"></div>
       <figcaption><h3>Dein Film, ganz von selbst</h3><p>Aus deinen Momenten entsteht ein Film mit Musik, Videoausschnitten und Stimmen. Als Lebensfilm, Jahresfilm oder Zeitraffer, speicherbar als Video.</p></figcaption></figure>
+    <figure class="feat"><div class="phone"><img src="assets/img/app-filmarten-300.webp" srcset="assets/img/app-filmarten-300.webp 300w, assets/img/app-filmarten-540.webp 540w" sizes="300px" width="300" height="600" loading="lazy" decoding="async" alt="App-Ansicht Momentitos Film mit den Filmarten Geburtstag, Familiengruß, Monat, Themen und Zeitraffer und dem Themenfilm Erste Male"></div>
+      <figcaption><h3>Ein Film für jeden Anlass</h3><p>Highlights, Geburtstag, Familiengruß, Monat oder ein Thema wie „Erste Male“. Länge und Format wählst du selbst, auch als Story.</p></figcaption></figure>
     <figure class="feat"><div class="phone"><img src="assets/img/app-steckbrief-300.webp" srcset="assets/img/app-steckbrief-300.webp 300w, assets/img/app-steckbrief-540.webp 540w" sizes="300px" width="300" height="600" loading="lazy" decoding="async" alt="App-Ansicht Steckbrief mit Geburtsangaben"></div>
       <figcaption><h3>Steckbrief</h3><p>Geburtsangaben, Größe, Gewicht und Zähne. Mit Wachstumskurve und deiner Geschichte von der Geburt bis heute.</p></figcaption></figure>
     <figure class="feat"><div class="phone"><img src="assets/img/app-abgleich-300.webp" srcset="assets/img/app-abgleich-300.webp 300w, assets/img/app-abgleich-540.webp 540w" sizes="300px" width="300" height="600" loading="lazy" decoding="async" alt="App-Ansicht Mit Partner abgleichen: Abgleich-Datei senden und Datei vom Partner einspielen"></div>
@@ -518,15 +519,16 @@ footer a:hover{color:var(--accent)}
       if(i>1)n.loading='lazy';frame.appendChild(n);layers.push(n);
       var c=d.createElement('span');c.textContent=months[i];strip.appendChild(c);chips.push(c);
     });
+    /* ein Mausrad-Schritt (100px) = ein Foto; auf Touch etwas mehr Weg */
+    var STEP=matchMedia('(pointer: coarse)').matches?150:100;
+    function size(){grow.style.height=(innerHeight+(layers.length-1)*STEP+40)+'px'}
+    size();
     var last=-1,prevK=0,ticking=false;
     function render(){
       ticking=false;
-      var r=grow.getBoundingClientRect(),span=grow.offsetHeight-innerHeight;
-      var p=Math.min(1,Math.max(0,-r.top/span));
-      var f=p*(layers.length-1);
-      for(var i=0;i<layers.length;i++){var o=1-Math.abs(f-i);layers[i].style.opacity=o>0?o:0}
-      var k=Math.round(f);
+      var k=Math.min(layers.length-1,Math.max(0,Math.floor(-grow.getBoundingClientRect().top/STEP)));
       if(k!==last){
+        layers.forEach(function(l,j){l.classList.toggle('on',j===k)});
         last=k;num.textContent=months[k];unit.textContent=months[k]===1?'Monat':'Monate';what.textContent=titles[k];
         chips.forEach(function(c,j){c.classList.toggle('on',j===k)});
         var ch=chips[k];if(strip.scrollWidth>strip.clientWidth)strip.scrollTo({left:ch.offsetLeft-strip.clientWidth/2+ch.offsetWidth/2,behavior:Math.abs(k-prevK)>1?'instant':'smooth'});prevK=k;
@@ -537,7 +539,7 @@ footer a:hover{color:var(--accent)}
     var base=layersHero.map(function(el){return getComputedStyle(el).transform});
     function hero(){var y=scrollY;if(y>innerHeight*1.2)return;layersHero.forEach(function(el,i){el.style.transform='translate3d(0,'+(y*-parseFloat(el.dataset.depth)).toFixed(1)+'px,0) '+(base[i]==='none'?'':base[i])})}
     addEventListener('scroll',function(){top.classList.toggle('is-scrolled',scrollY>8);if(!ticking){ticking=true;requestAnimationFrame(function(){render();hero()})}},{passive:true});
-    addEventListener('resize',render);render();
+    var lastW=innerWidth;addEventListener('resize',function(){if(innerWidth!==lastW){lastW=innerWidth;size()}render()});render();
   } else {
     addEventListener('scroll',function(){top.classList.toggle('is-scrolled',scrollY>8)},{passive:true});
   }
