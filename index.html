@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/erster-blick-400.webp" imagesrcset="assets/img/erster-blick-400.webp 400w, assets/img/erster-blick-720.webp 720w" imagesizes="(min-width: 860px) 300px, 58vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/erste-nacht-400.webp" imagesrcset="assets/img/erste-nacht-400.webp 400w, assets/img/erste-nacht-720.webp 720w" imagesizes="(min-width: 860px) 300px, 58vw" fetchpriority="high">
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url(assets/bricolage.woff2) format('woff2')}
 @font-face{font-family:'Figtree';font-weight:300 900;font-display:swap;src:url(assets/figtree.woff2) format('woff2')}
@@ -54,7 +54,7 @@ p{margin:0;text-wrap:pretty}
 .top{position:sticky;top:0;z-index:20;background:rgba(242,247,241,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);transition:box-shadow .3s var(--ease)}
 .top.is-scrolled{box-shadow:0 1px 0 var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.mark{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--mint-ink);font:700 1.25rem/1 var(--fd);letter-spacing:-.025em}
+.mark{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;color:var(--mint-ink);font:700 1.25rem/1 var(--fd);letter-spacing:-.025em}
 .mark img{width:34px;height:34px;border-radius:10px}
 .mark b{font-weight:800;color:var(--mint-line);font-size:1.3em;line-height:0}
 .top nav{display:none;gap:26px;font-weight:600;font-size:.95rem}
@@ -67,7 +67,7 @@ p{margin:0;text-wrap:pretty}
 .btn-main{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(25,128,95,.22)}
 .btn-main:hover{background:#156D51;color:#fff;transform:translateY(-1px)}
 .btn-main:active{transform:translateY(1px)}
-.btn-small{min-height:40px;padding:9px 16px;border-radius:12px;font-size:.92rem;box-shadow:none}
+.btn-small{min-height:44px;padding:9px 16px;border-radius:12px;font-size:.92rem;box-shadow:none}
 .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn-ghost:hover{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .note{font-size:.92rem;color:var(--muted);margin-top:14px;display:flex;align-items:center;gap:8px}
@@ -137,7 +137,7 @@ p{margin:0;text-wrap:pretty}
 .grow-grid div{border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#E6EEE7}
 .grow-grid img{width:100%;height:100%;object-fit:cover}
 .grow-grid figcaption{font:700 .9rem var(--fd);color:var(--mint-text);margin-top:5px}
-.motion .grow-grid{display:none}
+html:not(.js) #grid,.motion .grow-grid{display:none}
 .grow-stage{display:none}
 .motion .grow{height:calc(100svh + 1000px)}
 .motion .grow-stage{display:flex;flex-direction:column;justify-content:center;position:sticky;top:0;height:100svh;padding:72px 0 14px}
@@ -212,7 +212,7 @@ p{margin:0;text-wrap:pretty}
 .stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0 24px;max-width:440px}
 .store{background:var(--mint-ink);color:#E9F7F0;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:11px}
 .store svg{flex:none;color:var(--mint)}
-.store small{display:block;font-size:.74rem;color:#A8E8D0;line-height:1.2}
+.store small{display:block;font-size:.82rem;color:#A8E8D0;line-height:1.2}
 .store b{display:block;font-weight:600;font-size:1rem;line-height:1.2}
 .close .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .close .btn-plus{background:var(--mint);color:var(--mint-ink);box-shadow:var(--sh-plus)}
@@ -220,12 +220,15 @@ p{margin:0;text-wrap:pretty}
 .close .btn-ghost{color:var(--mint-ink);box-shadow:inset 0 0 0 1.5px rgba(15,61,45,.35)}
 .close .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--mint-ink)}
 .close .hint{color:var(--mint-text);font-size:.92rem;margin-top:16px}
+.copy{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin-left:2px;border:0;background:none;font:600 .92rem var(--fb);color:var(--mint-ink);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1.5px;cursor:pointer}
+.copy:hover{color:var(--accent)}
+.copied{font-weight:600;color:var(--mint-ink);margin-left:6px}
 .close-phone{display:none}
 
 footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:.93rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
-footer a{color:inherit}
+footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 footer a:hover{color:var(--accent)}
 
 /* Erscheinen */
@@ -320,7 +323,7 @@ footer a:hover{color:var(--accent)}
       <p class="note"><i aria-hidden="true"></i>Bald im App Store und bei Google Play</p>
     </div>
     <div class="stage" aria-hidden="true">
-      <div class="s-photo" data-depth="-0.06"><figure><img src="assets/img/erster-blick-400.webp" srcset="assets/img/erster-blick-400.webp 400w, assets/img/erster-blick-720.webp 720w" sizes="(min-width: 860px) 300px, 58vw" width="400" height="500" alt="" fetchpriority="high"></figure></div>
+      <div class="s-photo" data-depth="-0.06"><figure><img src="assets/img/erste-nacht-400.webp" srcset="assets/img/erste-nacht-400.webp 400w, assets/img/erste-nacht-720.webp 720w" sizes="(min-width: 860px) 300px, 58vw" width="400" height="500" alt="" fetchpriority="high"></figure></div>
       <div class="s-phone" data-depth="0.04"><div class="phone"><img src="assets/img/app-momente-300.webp" srcset="assets/img/app-momente-300.webp 300w, assets/img/app-momente-540.webp 540w" sizes="(min-width: 860px) 240px, 47vw" width="300" height="600" alt=""></div></div>
       <div class="s-letter" data-depth="0.12"><div class="slip">
         <strong>Liebe Emma,</strong>
@@ -361,11 +364,25 @@ footer a:hover{color:var(--accent)}
   <div class="grow" id="grow">
     <div class="grow-stage" aria-hidden="true">
       <div class="frame" id="frame"></div>
-      <div class="readout"><span class="num" id="num">0</span><div><span class="unit" id="unit">Monate</span><span class="what" id="what" style="display:block">Erster Blick</span></div></div>
+      <div class="readout"><span class="num" id="num">0</span><div><span class="unit" id="unit">Monate</span><span class="what" id="what" style="display:block">Erste Nacht zu Hause</span></div></div>
       <div class="strip" id="strip"></div>
     </div>
     <div class="wrap grow-grid" id="grid">
-      <figure><div><img src="assets/img/erster-blick-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Neugeborenes in eine helle Decke gewickelt, eine Hand hält das Köpfchen"></div><figcaption data-m="0">0 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/erste-nacht-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Neugeborenes schläft, in eine helle Decke gewickelt, eine Hand hält das Köpfchen"></div><figcaption data-m="0">0 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/erstes-laecheln-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Baby lächelt auf einer weißen Decke"></div><figcaption data-m="2">2 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/monatsfoto-3-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Monatsfoto: Baby mit Stoffhase auf einer mintgrünen Decke"></div><figcaption data-m="3">3 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/monatsfoto-6-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Monatsfoto: Baby hält den Stoffhasen im Arm, gleiche Decke"></div><figcaption data-m="6">6 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/erster-brei-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Baby im Hochstuhl mit Brei im Gesicht, lachend"></div><figcaption data-m="7">7 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/krabbeln-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Lachendes Baby krabbelt auf einem Holzboden auf die Kamera zu"></div><figcaption data-m="9">9 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/erste-schritte-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Kleinkind macht im Garten die ersten Schritte"></div><figcaption data-m="11">11 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/erster-geburtstag-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Kind vor einem Geburtstagskuchen mit einer Kerze in Form einer Eins"></div><figcaption data-m="12">12 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/monatsfoto-16-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Monatsfoto: Kleinkind sitzt mit dem Stoffhasen auf der mintgrünen Decke"></div><figcaption data-m="16">16 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/malen-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Kleinkind malt mit Wachsmalstiften am Kindertisch"></div><figcaption data-m="19">19 Monate</figcaption></figure>
+      <figure><div><img data-src="assets/img/erster-kita-tag-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Kind mit Rucksack vor der bunten Tür der Kita"></div><figcaption data-m="22">22 Monate</figcaption></figure>
+    </div>
+    <noscript>
+    <div class="wrap grow-grid">
+      <figure><div><img src="assets/img/erste-nacht-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Neugeborenes schläft, in eine helle Decke gewickelt, eine Hand hält das Köpfchen"></div><figcaption data-m="0">0 Monate</figcaption></figure>
       <figure><div><img src="assets/img/erstes-laecheln-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Baby lächelt auf einer weißen Decke"></div><figcaption data-m="2">2 Monate</figcaption></figure>
       <figure><div><img src="assets/img/monatsfoto-3-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Monatsfoto: Baby mit Stoffhase auf einer mintgrünen Decke"></div><figcaption data-m="3">3 Monate</figcaption></figure>
       <figure><div><img src="assets/img/monatsfoto-6-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Monatsfoto: Baby hält den Stoffhasen im Arm, gleiche Decke"></div><figcaption data-m="6">6 Monate</figcaption></figure>
@@ -377,6 +394,7 @@ footer a:hover{color:var(--accent)}
       <figure><div><img src="assets/img/malen-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Kleinkind malt mit Wachsmalstiften am Kindertisch"></div><figcaption data-m="19">19 Monate</figcaption></figure>
       <figure><div><img src="assets/img/erster-kita-tag-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="Kind mit Rucksack vor der bunten Tür der Kita"></div><figcaption data-m="22">22 Monate</figcaption></figure>
     </div>
+    </noscript>
   </div>
   <div class="wrap grow-after"><a class="btn btn-main" href="#download">Download Momentitos</a></div>
 </section>
@@ -473,7 +491,7 @@ footer a:hover{color:var(--accent)}
             Beim Start Bescheid bekommen</a>
           <a class="btn btn-ghost" href="https://marquitos1089.github.io/Momentitos/" rel="noopener">Web-Testversion ausprobieren</a>
         </div>
-        <p class="hint">Die Nachricht geht an hallo@momentitos.de. Wir schreiben dir einmal, wenn die App da ist.</p>
+        <p class="hint">Die Nachricht geht an hallo@momentitos.de. Wir schreiben dir einmal, wenn die App da ist. <button type="button" class="copy" id="copy" data-mail="hallo@momentitos.de">Adresse kopieren</button><span class="copied" id="copied" role="status" aria-live="polite"></span></p>
       </div>
       <div class="close-phone"><div class="phone"><img src="assets/img/app-film-300.webp" srcset="assets/img/app-film-300.webp 300w, assets/img/app-film-540.webp 540w" sizes="240px" width="300" height="600" loading="lazy" decoding="async" alt="Momentitos Film auf dem Handy"></div></div>
     </div>
@@ -500,6 +518,12 @@ footer a:hover{color:var(--accent)}
     items.forEach(function(el){io.observe(el)});
   } else items.forEach(function(el){el.classList.add('is-in')});
 
+  /* Mailadresse kopieren */
+  var cp=d.getElementById('copy'),cpd=d.getElementById('copied');
+  cp.addEventListener('click',function(){var m=cp.getAttribute('data-mail');function ok(){cpd.textContent='Adresse kopiert';setTimeout(function(){cpd.textContent=''},2500)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(ok,function(){fallback()})}else fallback();
+    function fallback(){var t=d.createElement('textarea');t.value=m;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';d.body.appendChild(t);t.select();try{d.execCommand('copy');ok()}catch(e){cpd.textContent=m}d.body.removeChild(t)}});
+
   /* Funktionen: Pfeile */
   var rail=d.getElementById('rail'),prev=d.getElementById('prev'),next=d.getElementById('next');
   function step(dir){var c=rail.querySelector('.feat');rail.scrollBy({left:dir*(c.offsetWidth+18),behavior:motion?'smooth':'auto'})}
@@ -509,13 +533,13 @@ footer a:hover{color:var(--accent)}
 
   /* Höhepunkt: das Kind wächst */
   var grow=d.getElementById('grow'),frame=d.getElementById('frame'),num=d.getElementById('num'),unit=d.getElementById('unit'),what=d.getElementById('what'),strip=d.getElementById('strip');
-  var titles=['Erster Blick','Erstes Lächeln','Monatsfoto','Monatsfoto','Erster Brei','Krabbeln','Erste Schritte','Erster Geburtstag','Monatsfoto','Malen','Erster Kita-Tag'];
+  var titles=['Erste Nacht zu Hause','Erstes Lächeln','Monatsfoto','Monatsfoto','Erster Brei','Krabbeln','Erste Schritte','Erster Geburtstag','Monatsfoto','Malen','Erster Kita-Tag'];
   var src=[].slice.call(d.querySelectorAll('#grid img')),caps=[].slice.call(d.querySelectorAll('#grid figcaption'));
   var months=caps.map(function(c){return +c.getAttribute('data-m')});
   var layers=[],chips=[];
   if(motion){
     src.forEach(function(im,i){
-      var n=im.cloneNode();var s=im.getAttribute('src');n.srcset=s+' 400w, '+s.replace('-400','-720')+' 720w';n.sizes='(min-width: 860px) 460px, 84vw';n.alt='';
+      var n=im.cloneNode();var s=im.getAttribute('data-src');n.srcset=s+' 400w, '+s.replace('-400','-720')+' 720w';n.sizes='(min-width: 860px) 460px, 84vw';n.alt='';
       if(i>1)n.loading='lazy';frame.appendChild(n);layers.push(n);
       var c=d.createElement('span');c.textContent=months[i];strip.appendChild(c);chips.push(c);
     });
@@ -541,6 +565,7 @@ footer a:hover{color:var(--accent)}
     addEventListener('scroll',function(){top.classList.toggle('is-scrolled',scrollY>8);if(!ticking){ticking=true;requestAnimationFrame(function(){render();hero()})}},{passive:true});
     var lastW=innerWidth;addEventListener('resize',function(){if(innerWidth!==lastW){lastW=innerWidth;size()}render()});render();
   } else {
+    src.forEach(function(im){im.src=im.getAttribute('data-src')});
     addEventListener('scroll',function(){top.classList.toggle('is-scrolled',scrollY>8)},{passive:true});
   }
 })();
