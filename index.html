@@ -223,6 +223,8 @@ html:not(.js) #grid,.motion .grow-grid{display:none}
 .copy{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin-left:2px;border:0;background:none;font:600 .92rem var(--fb);color:var(--mint-ink);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1.5px;cursor:pointer}
 .copy:hover{color:var(--accent)}
 .copied{font-weight:600;color:var(--mint-ink);margin-left:6px}
+.mailhelp{margin-top:14px;padding:14px 16px;border-radius:16px;background:#fff;color:var(--mint-ink);font-size:.95rem;max-width:34em}
+.mailhelp a{color:var(--mint-ink);font-weight:700}
 .close-phone{display:none}
 
 footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:.93rem}
@@ -495,10 +497,13 @@ footer a:hover{color:var(--accent)}
           <div class="store"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17l13-8.5z"/></svg><div><small>Bald bei</small><b>Google Play</b></div></div>
         </div>
         <div class="actions">
-          <a class="btn btn-plus" href="mailto:hallo@momentitos.de?subject=Bescheid%20zum%20Start%20von%20Momentitos&amp;body=Hallo%2C%20bitte%20sagt%20mir%20Bescheid%2C%20sobald%20Momentitos%20im%20Store%20ist.">
+          <a class="btn btn-plus" id="notify" href="mailto:hallo@momentitos.de?subject=Bescheid%20zum%20Start%20von%20Momentitos&amp;body=Hallo%2C%20bitte%20sagt%20mir%20Bescheid%2C%20sobald%20Momentitos%20im%20Store%20ist.">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
             Beim Start Bescheid bekommen</a>
           <a class="btn btn-ghost" href="https://marquitos1089.github.io/Momentitos/" rel="noopener">Web-Testversion ausprobieren</a>
+        </div>
+        <div class="mailhelp" id="mailhelp" hidden>
+          <b>Kein E-Mail-Programm aufgegangen?</b> Dann schreib uns über dein Postfach im Browser: <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hallo@momentitos.de&amp;su=Bescheid%20zum%20Start%20von%20Momentitos&amp;body=Hallo%2C%20bitte%20sagt%20mir%20Bescheid%2C%20sobald%20Momentitos%20im%20Store%20ist." target="_blank" rel="noopener">Gmail</a> · <a href="https://outlook.live.com/mail/0/deeplink/compose?to=hallo@momentitos.de&amp;subject=Bescheid%20zum%20Start%20von%20Momentitos&amp;body=Hallo%2C%20bitte%20sagt%20mir%20Bescheid%2C%20sobald%20Momentitos%20im%20Store%20ist." target="_blank" rel="noopener">Outlook / Hotmail</a>, oder kopiere die Adresse unten und schreib mit Betreff „Bescheid zum Start“.
         </div>
         <p class="hint">Die Nachricht geht an hallo@momentitos.de. Wir schreiben dir einmal, wenn die App da ist. <button type="button" class="copy" id="copy" data-mail="hallo@momentitos.de">Adresse kopieren</button><span class="copied" id="copied" role="status" aria-live="polite"></span></p>
       </div>
@@ -532,6 +537,10 @@ footer a:hover{color:var(--accent)}
   cp.addEventListener('click',function(){var m=cp.getAttribute('data-mail');function ok(){cpd.textContent='Adresse kopiert';setTimeout(function(){cpd.textContent=''},2500)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(ok,function(){fallback()})}else fallback();
     function fallback(){var t=d.createElement('textarea');t.value=m;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';d.body.appendChild(t);t.select();try{d.execCommand('copy');ok()}catch(e){cpd.textContent=m}d.body.removeChild(t)}});
+
+  /* Bescheid-Button: Hilfe, falls sich kein E-Mail-Programm öffnet */
+  var nt=d.getElementById('notify'),mh=d.getElementById('mailhelp');
+  if(nt&&mh)nt.addEventListener('click',function(){setTimeout(function(){mh.hidden=false},400)});
 
   /* Funktionen: Pfeile */
   var rail=d.getElementById('rail'),prev=d.getElementById('prev'),next=d.getElementById('next');
